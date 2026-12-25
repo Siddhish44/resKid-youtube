@@ -1,26 +1,62 @@
-# Family Feed for YouTube
+# resKid — YouTube Feed Guard
 
-A small Chrome/Edge extension prototype that lets a parent shape YouTube in one browser profile.
+resKid is a browser extension prototype that gives parents simple controls for a child’s YouTube feed. Set daily viewing limits, allow selected channels, and hide feed items that match blocked words.
 
-## Install
+> An independent project. resKid is not made by, affiliated with, or endorsed by YouTube or Google.
 
-1. Open `chrome://extensions` (or `edge://extensions`) in the browser.
-2. Turn on **Developer mode**.
-3. Choose **Load unpacked** and select this folder.
-4. Open YouTube, then click the Family Feed extension button to set the rules.
+## Features
 
-## What it does
+- Set daily limits for watch time, regular video starts, and Shorts starts.
+- Add an optional channel allowlist using channel names or `@handles`.
+- Hide feed cards whose visible title or channel text matches a blocked word or phrase.
+- Return to YouTube Home after the Shorts limit is reached and hide Shorts cards there.
+- After the daily watch-time limit, keep YouTube Home available while blocking links to videos and Shorts.
+- Protect the settings screen with a parent password.
+- Review today’s counters and reset them from the extension popup.
 
-- Enables or pauses the rules.
-- Sets a daily watch-time cap and daily counts for regular videos and Shorts.
-- Hides feed cards whose visible title/channel text matches blocked phrases.
-- When an allowlist is present, hides cards unless their channel text/URL matches a listed channel name or handle.
-- Tracks watch time while a YouTube video is actively playing in a visible tab, and counts a unique video or Short when playback starts.
-- Sends the viewer to YouTube Home when the Shorts allowance is used, then hides Shorts in the feed while leaving other YouTube content available.
-- Checks the current video's title and channel against the restricted words and channel allowlist, in addition to filtering feed cards.
-- Keeps settings and daily usage in this browser profile's local extension storage.
-- Prompts for a parent password before showing settings. On first open, create the password; it is stored as a salted hash in extension storage.
-- Provides a parent-only button to reset today's counters and watch time.
-- On the daily watch-time limit, navigates to YouTube Home and leaves it visible behind a click-blocking screen that says “Daily limit reached.”
+## Install for development
 
-The prototype is designed for YouTube's current page structure. YouTube can change its markup, and channel labels on some cards may not be exposed consistently, so review the child account's feed after setting rules. The extension applies to the browser profile where it is installed; it does not change YouTube account settings or control other devices.
+This prototype runs on desktop Chrome and Chromium-based Microsoft Edge.
+
+1. Download or clone this repository.
+2. Open `chrome://extensions` in Chrome or `edge://extensions` in Edge.
+3. Turn on **Developer mode**.
+4. Select **Load unpacked**.
+5. Choose the `resKid-youtube` folder, the one containing `manifest.json`.
+6. Open `https://www.youtube.com/` and click the resKid extension icon.
+
+On first use, create a parent password. The settings popup contains the daily limits, channel allowlist, blocked phrases, and reset control.
+
+## Configure the feed
+
+- **Allowed channels:** Add one channel name or handle per line. Leave the list empty to allow any channel unless it matches a blocked phrase.
+- **Words to keep out:** Add one word or phrase per line. Matching feed cards are hidden based on the title and channel text YouTube exposes.
+- **Daily limits:** Set the maximum watch time, regular video starts, and Shorts starts for the day.
+- **Reset today’s limits:** Clear today’s counters and watch time from the popup.
+
+## Data and privacy
+
+Settings and usage data are stored in Chrome’s local extension storage for the current browser profile. The extension reads visible YouTube titles and channel labels to apply feed rules. It also stores daily counters and visited video/Short paths to avoid counting the same page more than once. The current prototype does not send this information to a server.
+
+The parent password is stored as a salted hash in local extension storage. This password gate is a convenience for the browser profile; it is not device-level protection. Someone with access to the profile can change or remove the extension.
+
+## Limitations
+
+- The extension applies to YouTube in the browser profile where it is installed. It does not control the YouTube mobile app, other browsers, or other devices.
+- Feed filtering depends on YouTube’s page structure and the channel information exposed on each card. YouTube updates may require changes to the extension, and some cards may not expose enough channel information for a rule to match.
+- Viewing counts are based on unique video or Short pages where playback starts. Watch time is counted while a video is playing in a visible browser tab.
+- This is a prototype and has not been published to an extension store.
+
+## Built with
+
+- HTML and CSS
+- JavaScript
+- Chrome Extensions Manifest V3
+
+## Author
+
+**Siddhish Ranjan** · [LinkedIn](https://www.linkedin.com/in/siddhish-ranjan-774011342/) · [GitHub](https://github.com/Siddhish44)
+
+## License
+
+No license has been added yet.
