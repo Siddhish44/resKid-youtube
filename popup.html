@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7fb">
+  <title>resKid — Parent controls</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <main class="popup-shell">
+    <header class="brand-header">
+      <img class="brand-mark" src="brand-mark.svg" alt="resKid shield and play logo">
+      <div class="brand-copy">
+        <h1>resKid</h1>
+        <p>YouTube Feed Guard</p>
+      </div>
+      <div class="header-tools">
+        <span id="control-state" class="active-pill" data-state="active"><i></i><span
+            id="control-state-text">ACTIVE</span></span>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme"><span
+            id="theme-symbol" aria-hidden="true">☾</span><span id="theme-label">Dark</span></button>
+      </div>
+    </header>
+
+    <section id="gate" class="gate-card">
+      <div class="gate-orbit" aria-hidden="true"><img src="brand-mark.svg" alt=""></div>
+      <span class="section-kicker">PARENT SPACE</span>
+      <h2 id="gate-title">Parent access</h2>
+      <p id="gate-help">Enter your password to open your family’s feed settings.</p>
+      <form id="gate-form">
+        <label class="sr-only" for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Your password" required
+          minlength="4">
+        <label class="sr-only" for="confirm-password">Confirm password</label>
+        <input id="confirm-password" type="password" autocomplete="new-password" placeholder="Confirm password" required
+          minlength="4" hidden>
+        <button id="gate-button" class="button-primary" type="submit">Unlock settings <span
+            aria-hidden="true">↗</span></button>
+        <p id="gate-error" role="alert"></p>
+      </form>
+      <div class="privacy-note"><span aria-hidden="true">✦</span> Your family settings stay on this device.</div>
+    </section>
+
+    <div id="settings-panel" hidden>
+      <section class="today-card">
+        <div class="today-topline"><span class="section-kicker">TODAY AT A GLANCE</span><span class="date-pill">DAILY
+            RESET</span></div>
+        <div class="time-row">
+          <div><span class="time-label">Watch time</span><strong id="time-used">0 / 60 min</strong></div><span
+            class="clock-badge" aria-hidden="true">◷</span>
+        </div>
+        <div class="progress-track" aria-label="Daily watch time used"><i id="time-bar"></i></div>
+        <p class="count-summary" id="counts">Videos: 0 / 10 · Shorts: 0 / 10</p>
+      </section>
+
+      <form id="settings" class="settings-card">
+        <div class="card-heading">
+          <div><span class="section-kicker">MAKE IT YOURS</span>
+            <h2>Feed rules</h2>
+          </div>
+        </div>
+        <label class="toggle-row" for="enabled">
+          <span class="toggle-copy"><b>Family controls</b><small>Apply your rules on YouTube</small></span>
+          <span class="switch"><input id="enabled" type="checkbox"><i></i></span>
+        </label>
+
+        <label class="field" for="minutes"><span class="field-title">Daily watch time</span><span
+            class="number-wrap"><input id="minutes" type="number" min="1" max="600" required><em>min /
+              day</em></span></label>
+        <div class="limit-grid">
+          <label class="field" for="videoLimit"><span class="field-title"><span class="mini-icon video-icon"
+                aria-hidden="true">▶</span>Videos</span><span class="number-wrap"><input id="videoLimit" type="number"
+                min="0" max="500" required><em>per day</em></span></label>
+          <label class="field" for="shortLimit"><span class="field-title"><span class="mini-icon short-icon"
+                aria-hidden="true">↕</span>Shorts</span><span class="number-wrap"><input id="shortLimit" type="number"
+                min="0" max="500" required><em>per day</em></span></label>
+        </div>
+
+        <label class="field list-field" for="allowChannels"><span class="field-title">Good-to-go channels <span
+              class="optional">OPTIONAL</span></span><small>Only show these channels when the list has
+            entries.</small><textarea id="allowChannels" rows="3"
+            placeholder="@sciencekids&#10;National Geographic Kids"></textarea></label>
+        <label class="field list-field" for="blockedWords"><span class="field-title">Words to keep out <span
+              class="optional">OPTIONAL</span></span><small>Hide matching titles and channels. One phrase per
+            line.</small><textarea id="blockedWords" rows="3" placeholder="pranks&#10;scary"></textarea></label>
+
+        <button class="button-primary save-button" type="submit"><span>Save family rules</span><span
+            aria-hidden="true">↗</span></button>
+        <p id="status" class="status-line" role="status"></p>
+      </form>
+
+      <button id="reset" class="reset-button" type="button"><span aria-hidden="true">↻</span> Reset today’s
+        limits</button>
+      <p id="reset-status" class="reset-status" role="status"></p>
+    </div>
+
+    <footer class="creator-footer"><span>Made by Siddhish Ranjan</span><span class="footer-dot">·</span><a
+        href="https://www.linkedin.com/in/siddhish-ranjan-774011342/" target="_blank"
+        rel="noopener noreferrer">LinkedIn</a><span class="footer-dot">·</span><a href="https://github.com/Siddhish44"
+        target="_blank" rel="noopener noreferrer">GitHub</a></footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+
+</html>

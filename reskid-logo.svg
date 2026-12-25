@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="72" viewBox="0 0 250 72" role="img" aria-labelledby="title">
+  <title id="title">resKid — YouTube feed guard</title>
+  <defs><linearGradient id="tile" x1="3" y1="2" x2="63" y2="62" gradientUnits="userSpaceOnUse"><stop stop-color="#342d68"/><stop offset="1" stop-color="#6752df"/></linearGradient></defs>
+  <rect x="3" y="3" width="66" height="66" rx="21" fill="url(#tile)"/>
+  <path d="M36 12 54 19v14c0 11-8 19-18 24-10-5-18-13-18-24V19l18-7Z" fill="#b9f2d0"/>
+  <rect x="23" y="23" width="26" height="20" rx="7" fill="#ff8175"/>
+  <path d="M33 28c0-.8.8-1.2 1.5-.8l8 5a1.4 1.4 0 0 1 0 2.4l-8 5c-.7.4-1.5 0-1.5-.8V28Z" fill="#302958"/>
+  <path d="m54 12 .8 2.2 2.2.8-2.2.8L54 18l-.8-2.2-2.2-.8 2.2-.8L54 12Z" fill="#ffdc85"/>
+  <text x="82" y="39" fill="#302b57" font-family="Arial,sans-serif" font-size="27" font-weight="800" letter-spacing="-1.5">resKid</text>
+  <text x="84" y="56" fill="#89869e" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.15">YOUTUBE FEED GUARD</text>
+</svg>
